@@ -62,34 +62,9 @@ WHERE department_id IN (1,3);
 -- Exercise 6
 ---------------------------------------------------------------
 
--- Insert an employee without an email.
-
-INSERT INTO employees (
-    employee_id,
-    first_name,
-    last_name,
-    salary,
-    department_id
-)
-VALUES (
-    9,
-    'John',
-    'Doe',
-    65000,
-    4
-);
-
--- Find employees without an email.
+-- Display employees whose email
+-- ends with @moringa.com.
 
 SELECT *
 FROM employees
 WHERE email LIKE '%@moringa.com';
-
----------------------------------------------------------------
--- Challenge
----------------------------------------------------------------
-
-SELECT *
-FROM employees
-WHERE department_id = 2
-AND salary > 100000;
