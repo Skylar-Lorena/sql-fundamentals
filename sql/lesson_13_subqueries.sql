@@ -1,152 +1,60 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 13: Subqueries
+-- Lesson 13 Solutions
+-- Subqueries
 -- ============================================================
-
----------------------------------------------------------------
--- Lesson Objectives
----------------------------------------------------------------
-
--- By the end of this lesson you should:
---
--- • Understand what a subquery is.
--- • Write queries inside other queries.
--- • Use IN with subqueries.
--- • Use EXISTS.
--- • Use scalar subqueries.
-
----------------------------------------------------------------
--- What is a Subquery?
----------------------------------------------------------------
-
--- Sometimes SQL needs
--- information from one query
--- before it can answer another.
---
--- A query inside another query
--- is called a subquery.
-
----------------------------------------------------------------
--- Common Uses
----------------------------------------------------------------
-
--- Find employees earning
--- above the average salary.
---
--- Find departments that
--- contain employees.
---
--- Find employees who
--- possess a particular skill.
-
----------------------------------------------------------------
--- General Syntax
----------------------------------------------------------------
-
--- SELECT ...
---
--- WHERE column
---
--- IN
---
--- (
---     SELECT ...
--- )
-
----------------------------------------------------------------
--- Scalar Subqueries
----------------------------------------------------------------
-
--- A scalar subquery
--- returns exactly one value.
---
--- Think:
---
--- Average salary.
---
--- Highest salary.
-
----------------------------------------------------------------
--- EXISTS
----------------------------------------------------------------
-
--- EXISTS checks whether
--- another query
--- returns any rows.
---
--- It is commonly used
--- for relationship checks.
 
 ---------------------------------------------------------------
 -- Exercise 1
 ---------------------------------------------------------------
 
--- Display employees
--- earning more than
--- the average salary.
+SELECT *
+FROM employees
+WHERE salary >
+(
+    SELECT AVG(salary)
+    FROM employees
+);
 
 ---------------------------------------------------------------
 -- Exercise 2
 ---------------------------------------------------------------
 
--- Display departments
--- that currently
--- have employees.
+SELECT *
+FROM departments
+WHERE department_id IN
+(
+    SELECT department_id
+    FROM employees
+);
 
 ---------------------------------------------------------------
 -- Exercise 3
 ---------------------------------------------------------------
 
--- Display employees
--- who possess
--- the SQL skill.
---
--- Hint:
---
--- Think about
--- employee_skills.
+SELECT *
+FROM employees
+WHERE employee_id IN
+(
+    SELECT employee_id
+    FROM employee_skills
+    WHERE skill_id =
+    (
+        SELECT skill_id
+        FROM skills
+        WHERE skill_name = 'SQL'
+    )
+);
 
 ---------------------------------------------------------------
 -- Exercise 4
 ---------------------------------------------------------------
 
--- Display employees
--- without any skills.
---
--- Hint:
---
--- EXISTS
---
--- or
---
--- NOT EXISTS
-
----------------------------------------------------------------
--- Challenge
----------------------------------------------------------------
-
--- Can every subquery
--- be rewritten using JOIN?
---
--- Research the answer.
-
----------------------------------------------------------------
--- Verification
----------------------------------------------------------------
-
--- Test your queries
--- against different data.
---
--- Do the results
--- still make sense?
-
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
-
--- When might a subquery
--- be easier to read
--- than a JOIN?
-
----------------------------------------------------------------
--- End of Lesson
+SELECT *
+FROM employees e
+WHERE NOT EXISTS
+(
+    SELECT 1
+    FROM employee_skills es
+    WHERE es.employee_id = e.employee_id
+);
