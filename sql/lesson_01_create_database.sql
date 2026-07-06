@@ -1,144 +1,56 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 1: Creating Your First Database
+-- Lesson 1 Solutions
+-- Creating Your First Database
 -- ============================================================
 
--- Welcome!
---
--- Throughout this course, you'll build a complete
--- Moringa School Employee Management System using SQLite.
---
--- Before we can store any data, we need a database.
-
 ---------------------------------------------------------------
--- What is a Database?
+-- Solution
 ---------------------------------------------------------------
 
--- A database is an organised collection of related information.
---
--- Think of it as a digital filing cabinet.
---
--- A database can contain:
---
--- • Tables
--- • Relationships
--- • Records
---
--- SQLite stores an entire database in a single file.
+-- Navigate to the project directory.
 
----------------------------------------------------------------
--- Creating the Database
----------------------------------------------------------------
+-- Example:
 
--- SQLite creates databases from the terminal.
---
--- Open your terminal.
---
--- Navigate to your project directory.
---
--- Then create a database named:
---
--- moringa.db
---
--- inside the database/ folder.
---
--- Hint:
---
--- sqlite3 <database_path>
-
----------------------------------------------------------------
--- SQLite Shell
----------------------------------------------------------------
-
--- After opening the database you'll see:
---
--- sqlite>
---
--- This means you're connected to the database.
-
----------------------------------------------------------------
--- SQLite Commands
----------------------------------------------------------------
-
--- Try the following commands.
---
--- .databases
---
--- What information does it display?
---
----------------------------------------------------------------
-
--- .tables
---
--- Do you see any tables?
---
--- Why or why not?
+-- cd sql-fundamentals
 
 ---------------------------------------------------------------
 
--- .schema
---
--- What does it return?
+-- Create the database.
+
+sqlite3 database/moringa.db
 
 ---------------------------------------------------------------
 
--- .quit
---
+-- Verify the database.
+
+.databases
+
+---------------------------------------------------------------
+
+-- Show tables.
+
+.tables
+
+---------------------------------------------------------------
+
+-- Show schema.
+
+.schema
+
+---------------------------------------------------------------
+
 -- Exit SQLite.
 
----------------------------------------------------------------
--- Notes
----------------------------------------------------------------
-
--- Commands beginning with "." are SQLite shell commands.
---
--- Examples:
---
--- .tables
--- .schema
--- .headers on
--- .mode table
---
--- These commands:
---
--- • only work inside SQLite
--- • do NOT end with a semicolon
+.quit
 
 ---------------------------------------------------------------
-
--- SQL statements are different.
---
--- Example:
---
--- SELECT * FROM employees;
---
--- SQL statements ALWAYS end with a semicolon.
-
----------------------------------------------------------------
--- Reflection
+-- Expected Result
 ---------------------------------------------------------------
 
--- Why doesn't a new database contain any tables?
+-- ✓ database/moringa.db exists
 --
--- What is the difference between
---
--- .tables
---
--- and
---
--- SELECT * FROM employees;
-
----------------------------------------------------------------
--- Verification
----------------------------------------------------------------
-
--- Before moving on ensure:
---
--- ✓ moringa.db exists
--- ✓ You can open SQLite
--- ✓ You can exit SQLite
 -- ✓ .tables returns no tables
-
----------------------------------------------------------------
--- End of Lesson
----------------------------------------------------------------
+--
+-- ✓ .schema returns nothing because the
+--   database is still empty.
