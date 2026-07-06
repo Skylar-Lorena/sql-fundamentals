@@ -1,206 +1,73 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 2: Creating Tables
+-- Lesson 2 Solutions
+-- Creating Tables
 -- ============================================================
 
 ---------------------------------------------------------------
--- Lesson Objectives
+-- Solution 1
 ---------------------------------------------------------------
 
--- In this lesson you'll learn:
---
--- • What a table is
--- • Rows vs Columns
--- • SQLite data types
--- • CREATE TABLE
--- • PRIMARY KEY
--- • NOT NULL
--- • UNIQUE
+CREATE TABLE departments (
+    department_id INTEGER PRIMARY KEY,
+    department_name TEXT NOT NULL
+);
 
 ---------------------------------------------------------------
--- Tables
+-- Explanation
 ---------------------------------------------------------------
 
--- A table stores information about ONE thing.
+-- department_id
 --
--- Examples:
+-- INTEGER because IDs are whole numbers.
 --
--- employees
--- departments
--- students
--- courses
+-- PRIMARY KEY ensures each department
+-- has a unique identifier.
 --
--- Try to avoid mixing different types of information
--- inside the same table.
+-- department_name
+--
+-- TEXT because it stores words.
+--
+-- NOT NULL prevents empty department names.
 
 ---------------------------------------------------------------
--- Rows and Columns
+-- Solution 2
 ---------------------------------------------------------------
 
--- Columns describe the information.
+CREATE TABLE employees (
+    employee_id INTEGER PRIMARY KEY,
+    first_name TEXT NOT NULL,
+    last_name TEXT NOT NULL,
+    email TEXT UNIQUE NOT NULL,
+    salary REAL,
+    department_id INTEGER,
+    FOREIGN KEY (department_id)
+        REFERENCES departments(department_id)
+);
+
+---------------------------------------------------------------
+-- Explanation
+---------------------------------------------------------------
+
+-- employee_id
 --
--- Example:
+-- Unique identifier.
 --
--- first_name
 -- email
--- salary
 --
+-- UNIQUE prevents duplicate email addresses.
 --
--- Rows contain actual records.
+-- department_id
 --
--- Example:
---
--- Mary
--- Brian
--- Jane
-
----------------------------------------------------------------
--- SQLite Data Types
----------------------------------------------------------------
-
--- INTEGER
---
--- Whole numbers.
---
--- Think:
---
--- IDs
---
----------------------------------------------------------------
-
--- TEXT
---
--- Words.
---
--- Think:
---
--- Names
--- Emails
---
----------------------------------------------------------------
-
--- REAL
---
--- Decimal values.
---
--- Think:
---
--- Salaries
-
----------------------------------------------------------------
--- Constraints
----------------------------------------------------------------
-
--- Constraints help keep data accurate.
---
--- PRIMARY KEY
---
--- Every row must have a unique identifier.
---
----------------------------------------------------------------
-
--- NOT NULL
---
--- Prevents empty values.
---
----------------------------------------------------------------
-
--- UNIQUE
---
--- Prevents duplicate values.
-
----------------------------------------------------------------
--- CREATE TABLE
----------------------------------------------------------------
-
--- SQL creates tables using:
---
--- CREATE TABLE
---
--- General syntax:
---
--- CREATE TABLE table_name (
---      column_name data_type,
---      ...
--- );
---
--- Don't copy this.
---
--- You'll write your own below.
-
----------------------------------------------------------------
--- Exercise 1
----------------------------------------------------------------
-
--- Create a table called:
---
--- departments
---
--- Requirements:
---
--- • Every department has a unique ID.
---
--- • Every department has a name.
---
--- • The name cannot be empty.
---
--- Hint:
---
--- CREATE TABLE
---
--- PRIMARY KEY
---
--- NOT NULL
-
----------------------------------------------------------------
--- Exercise 2
----------------------------------------------------------------
-
--- Create another table called:
---
--- employees
---
--- Requirements:
---
--- • Employee ID
--- • First name
--- • Last name
--- • Email
--- • Salary
--- • Department
---
--- Think carefully.
---
--- Which column should be UNIQUE?
---
--- Which data type should salary use?
---
--- Which fields should never be empty?
+-- Creates a relationship between
+-- employees and departments.
 
 ---------------------------------------------------------------
 -- Verification
 ---------------------------------------------------------------
 
--- Use:
---
--- .tables
---
--- .schema
---
--- .schema employees
---
--- .schema departments
+.tables
 
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
+.schema employees
 
--- Why shouldn't names be primary keys?
---
--- Why is salary not TEXT?
---
--- Why might email need UNIQUE?
-
----------------------------------------------------------------
--- End of Lesson
----------------------------------------------------------------
+.schema departments
