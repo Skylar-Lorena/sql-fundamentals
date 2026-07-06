@@ -1,122 +1,48 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 3: Inserting Data
+-- Lesson 3 Solutions
+-- Inserting Data
 -- ============================================================
 
 ---------------------------------------------------------------
--- Lesson Objectives
+-- Insert Departments
 ---------------------------------------------------------------
 
--- In this lesson you'll learn:
---
--- • INSERT INTO
--- • VALUES
--- • Adding single records
--- • Adding multiple records
--- • Why column order matters
+INSERT INTO departments (department_id, department_name)
+VALUES
+    (1, 'Admissions'),
+    (2, 'Engineering'),
+    (3, 'Finance'),
+    (4, 'Student Success');
 
 ---------------------------------------------------------------
--- Why Insert Data?
+-- Insert Employees
 ---------------------------------------------------------------
 
--- Tables are currently empty.
---
--- Before we can query information,
--- we first need records.
-
----------------------------------------------------------------
--- INSERT INTO
----------------------------------------------------------------
-
--- SQL inserts new records using:
---
--- INSERT INTO
---
--- followed by
---
--- VALUES
---
--- General syntax:
---
--- INSERT INTO table_name (...)
--- VALUES (...);
-
----------------------------------------------------------------
--- Best Practice
----------------------------------------------------------------
-
--- Always specify column names.
---
--- Good:
---
--- INSERT INTO table_name (column1, column2)
---
---
--- Avoid relying on the default column order.
---
--- It makes queries harder to read and maintain.
-
----------------------------------------------------------------
--- Exercise 1
----------------------------------------------------------------
-
--- Insert at least four departments.
---
--- Examples:
---
--- Admissions
--- Engineering
--- Finance
--- Student Success
---
--- Use your own department names if you prefer.
-
----------------------------------------------------------------
--- Exercise 2
----------------------------------------------------------------
-
--- Insert at least eight employees.
---
--- Each employee should belong to one department.
---
--- Think carefully:
---
--- How will you indicate which department
--- an employee belongs to?
-
----------------------------------------------------------------
--- Challenge
----------------------------------------------------------------
-
--- Can you insert multiple rows using
--- a single SQL statement?
---
--- Research the syntax if necessary.
+INSERT INTO employees (
+    employee_id,
+    first_name,
+    last_name,
+    email,
+    salary,
+    department_id
+)
+VALUES
+    (1, 'Mary', 'Wanjiku', 'mary@moringa.com', 85000, 1),
+    (2, 'Brian', 'Otieno', 'brian@moringa.com', 120000, 2),
+    (3, 'Grace', 'Achieng', 'grace@moringa.com', 95000, 2),
+    (4, 'James', 'Kamau', 'james@moringa.com', 70000, 3),
+    (5, 'Faith', 'Njeri', 'faith@moringa.com', 92000, 4),
+    (6, 'Kevin', 'Mutua', 'kevin@moringa.com', 110000, 2),
+    (7, 'Ann', 'Chebet', 'ann@moringa.com', 78000, 1),
+    (8, 'David', 'Mwangi', 'david@moringa.com', 88000, 3);
 
 ---------------------------------------------------------------
 -- Verification
 ---------------------------------------------------------------
 
--- Display every department.
---
--- Display every employee.
---
--- Which SQL keyword retrieves data?
+SELECT *
+FROM departments;
 
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
-
--- What happens if you try to insert:
---
--- • Two identical email addresses?
---
--- • An empty first name?
---
--- • A department that doesn't exist?
---
--- Why?
-
----------------------------------------------------------------
--- End of Lesson
----------------------------------------------------------------
+SELECT *
+FROM employees;
