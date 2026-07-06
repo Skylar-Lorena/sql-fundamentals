@@ -83,7 +83,7 @@ VALUES (
 
 SELECT *
 FROM employees
-WHERE email IS NULL;
+WHERE email LIKE '%@moringa.com';
 
 ---------------------------------------------------------------
 -- Challenge

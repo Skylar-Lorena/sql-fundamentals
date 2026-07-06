@@ -40,7 +40,7 @@ CREATE TABLE employees (
     last_name TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
     salary REAL,
-    department_id INTEGER,
+    department_id INTEGER NOT NULL,
     FOREIGN KEY (department_id)
         REFERENCES departments(department_id)
 );
