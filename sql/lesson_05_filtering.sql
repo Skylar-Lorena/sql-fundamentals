@@ -1,220 +1,95 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 5: Filtering Data
+-- Lesson 5 Solutions
+-- Filtering Data
 -- ============================================================
-
----------------------------------------------------------------
--- Lesson Objectives
----------------------------------------------------------------
-
--- By the end of this lesson you should be able to:
---
--- • Filter records using WHERE.
--- • Compare values.
--- • Combine conditions.
--- • Search for ranges.
--- • Search for multiple values.
--- • Search for text patterns.
-
----------------------------------------------------------------
--- Why Filter Data?
----------------------------------------------------------------
-
--- Imagine your employees table contains
--- hundreds of records.
---
--- Usually you don't need all of them.
---
--- Instead, you ask SQL to return only
--- the rows that satisfy a condition.
-
----------------------------------------------------------------
--- WHERE
----------------------------------------------------------------
-
--- SQL filters rows using:
---
--- WHERE
---
--- General syntax:
---
--- SELECT ...
--- FROM ...
--- WHERE condition;
-
----------------------------------------------------------------
--- Comparison Operators
----------------------------------------------------------------
-
--- =
--- Equal to
---
--- !=
--- Not equal
---
--- >
--- Greater than
---
--- <
--- Less than
---
--- >=
---
--- <=
-
----------------------------------------------------------------
--- Logical Operators
----------------------------------------------------------------
-
--- AND
---
--- Every condition must be true.
---
----------------------------------------------------------------
-
--- OR
---
--- At least one condition must be true.
---
----------------------------------------------------------------
-
--- NOT
---
--- Negates a condition.
-
----------------------------------------------------------------
--- BETWEEN
----------------------------------------------------------------
-
--- Useful for ranges.
---
--- General syntax:
---
--- BETWEEN value1 AND value2
-
----------------------------------------------------------------
--- IN
----------------------------------------------------------------
-
--- Useful when matching one value
--- from a list.
---
--- General syntax:
---
--- IN (...)
-
-
----------------------------------------------------------------
--- LIKE
----------------------------------------------------------------
-
--- Used for pattern matching.
---
--- %
---
--- Zero or more characters.
---
----------------------------------------------------------------
---
--- _
---
--- Exactly one character.
-
----------------------------------------------------------------
--- NULL
----------------------------------------------------------------
-
--- NULL represents missing information.
---
--- SQL checks NULL using:
---
--- IS NULL
---
--- and
---
--- IS NOT NULL
 
 ---------------------------------------------------------------
 -- Exercise 1
 ---------------------------------------------------------------
 
--- Display employees earning above
--- a salary you choose.
+-- Display employees earning above 90,000.
+
+SELECT *
+FROM employees
+WHERE salary > 90000;
 
 ---------------------------------------------------------------
 -- Exercise 2
 ---------------------------------------------------------------
 
--- Display employees belonging to
--- one department.
+-- Display employees in the Engineering department.
+-- (Engineering = department_id 2 based on our sample data.)
+
+SELECT *
+FROM employees
+WHERE department_id = 2;
 
 ---------------------------------------------------------------
 -- Exercise 3
 ---------------------------------------------------------------
 
--- Display employees whose salary falls
--- within a range.
+-- Display employees earning between
+-- 80,000 and 100,000.
+
+SELECT *
+FROM employees
+WHERE salary BETWEEN 80000 AND 100000;
 
 ---------------------------------------------------------------
 -- Exercise 4
 ---------------------------------------------------------------
 
 -- Display employees whose first name
--- starts with a specific letter.
+-- starts with the letter M.
+
+SELECT *
+FROM employees
+WHERE first_name LIKE 'M%';
 
 ---------------------------------------------------------------
 -- Exercise 5
 ---------------------------------------------------------------
 
--- Display employees belonging to
--- one of several departments.
+-- Display employees in Admissions
+-- or Finance.
+
+SELECT *
+FROM employees
+WHERE department_id IN (1,3);
 
 ---------------------------------------------------------------
 -- Exercise 6
 ---------------------------------------------------------------
 
--- Display employees whose email
--- is missing.
---
--- (If none exist, insert one.)
+-- Insert an employee without an email.
+
+INSERT INTO employees (
+    employee_id,
+    first_name,
+    last_name,
+    salary,
+    department_id
+)
+VALUES (
+    9,
+    'John',
+    'Doe',
+    65000,
+    4
+);
+
+-- Find employees without an email.
+
+SELECT *
+FROM employees
+WHERE email IS NULL;
 
 ---------------------------------------------------------------
 -- Challenge
 ---------------------------------------------------------------
 
--- Combine:
---
--- AND
---
--- OR
---
--- in the same query.
-
----------------------------------------------------------------
--- Verification
----------------------------------------------------------------
-
--- Can you explain the difference between:
---
--- =
---
--- LIKE
---
--- IN
---
--- BETWEEN
-
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
-
--- Why can't we write:
---
--- = NULL
---
--- instead of
---
--- IS NULL ?
-
----------------------------------------------------------------
--- End of Lesson
+SELECT *
+FROM employees
+WHERE department_id = 2
+AND salary > 100000;
