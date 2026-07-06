@@ -1,135 +1,109 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Final Challenge
--- Moringa School Employee Management System
+-- Final Challenge Solutions
 -- ============================================================
-
----------------------------------------------------------------
--- Congratulations!
----------------------------------------------------------------
-
--- You have reached
--- the final lesson.
---
--- It is now time
--- to apply everything
--- you've learned.
-
----------------------------------------------------------------
--- Rules
----------------------------------------------------------------
-
--- Solve each question
--- using SQL.
---
--- There may be more than
--- one correct solution.
 
 ---------------------------------------------------------------
 -- Challenge 1
 ---------------------------------------------------------------
 
--- Display every employee
--- together with
--- their department.
+SELECT
+    e.first_name,
+    e.last_name,
+    d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
 
 ---------------------------------------------------------------
 -- Challenge 2
 ---------------------------------------------------------------
 
--- Display employees
--- sorted from
--- highest salary
--- to lowest salary.
+SELECT *
+FROM employees
+ORDER BY salary DESC;
 
 ---------------------------------------------------------------
 -- Challenge 3
 ---------------------------------------------------------------
 
--- Find the average salary
--- for every department.
+SELECT
+    d.department_name,
+    AVG(e.salary) AS average_salary
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name;
 
 ---------------------------------------------------------------
 -- Challenge 4
 ---------------------------------------------------------------
 
--- Display only departments
--- with more than
--- two employees.
+SELECT
+    d.department_name,
+    COUNT(*) AS total_employees
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id
+GROUP BY d.department_name
+HAVING COUNT(*) > 2;
 
 ---------------------------------------------------------------
 -- Challenge 5
 ---------------------------------------------------------------
 
--- Display employees
--- who earn above
--- the company average.
+SELECT *
+FROM employees
+WHERE salary >
+(
+    SELECT AVG(salary)
+    FROM employees
+);
 
 ---------------------------------------------------------------
 -- Challenge 6
 ---------------------------------------------------------------
 
--- Display every employee
--- together with
--- all of their skills.
+SELECT
+    e.first_name,
+    e.last_name,
+    s.skill_name
+FROM employees e
+INNER JOIN employee_skills es
+ON e.employee_id = es.employee_id
+INNER JOIN skills s
+ON es.skill_id = s.skill_id;
 
 ---------------------------------------------------------------
 -- Challenge 7
 ---------------------------------------------------------------
 
--- Find the employee
--- with the greatest
--- number of skills.
+SELECT
+    e.first_name,
+    e.last_name,
+    COUNT(es.skill_id) AS total_skills
+FROM employees e
+INNER JOIN employee_skills es
+ON e.employee_id = es.employee_id
+GROUP BY
+    e.employee_id,
+    e.first_name,
+    e.last_name
+ORDER BY total_skills DESC
+LIMIT 1;
 
 ---------------------------------------------------------------
 -- Challenge 8
 ---------------------------------------------------------------
 
--- Create a reusable view
--- for HR reports.
+CREATE VIEW hr_report AS
 
----------------------------------------------------------------
--- Bonus Challenge
----------------------------------------------------------------
-
--- Design two new tables
--- for the system.
---
--- Explain:
---
--- • Their purpose.
---
--- • Their relationship
---   to existing tables.
---
--- • Which keys
---   they require.
-
----------------------------------------------------------------
--- Course Reflection
----------------------------------------------------------------
-
--- Looking back,
--- can you now explain:
---
--- • Database
--- • Table
--- • Row
--- • Column
--- • Primary Key
--- • Foreign Key
--- • Relationship
--- • JOIN
--- • GROUP BY
--- • View
--- • Subquery
---
--- If yes,
--- congratulations!
---
--- You've completed
--- SQL Fundamentals.
-
----------------------------------------------------------------
--- End of Course
----------------------------------------------------------------
+SELECT
+    e.employee_id,
+    e.first_name,
+    e.last_name,
+    d.department_name,
+    e.salary
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
