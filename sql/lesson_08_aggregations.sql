@@ -1,146 +1,47 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 8: Aggregate Functions
+-- Lesson 8 Solutions
+-- Aggregate Functions
 -- ============================================================
-
----------------------------------------------------------------
--- Lesson Objectives
----------------------------------------------------------------
-
--- By the end of this lesson you should:
---
--- • Count records.
--- • Calculate averages.
--- • Find minimum values.
--- • Find maximum values.
--- • Calculate totals.
-
----------------------------------------------------------------
--- What are Aggregate Functions?
----------------------------------------------------------------
-
--- Aggregate functions perform calculations
--- on multiple rows and return
--- a single result.
---
--- Unlike SELECT *,
--- aggregate functions summarize data.
-
----------------------------------------------------------------
--- Common Aggregate Functions
----------------------------------------------------------------
-
--- COUNT()
---
--- Counts rows.
---
----------------------------------------------------------------
---
--- SUM()
---
--- Adds values together.
---
----------------------------------------------------------------
---
--- AVG()
---
--- Calculates an average.
---
----------------------------------------------------------------
---
--- MAX()
---
--- Finds the largest value.
---
----------------------------------------------------------------
---
--- MIN()
---
--- Finds the smallest value.
-
----------------------------------------------------------------
--- General Syntax
----------------------------------------------------------------
-
--- FUNCTION(column_name)
-
----------------------------------------------------------------
--- Business Scenario
----------------------------------------------------------------
-
--- HR wants quick answers:
---
--- How many employees work here?
---
--- What is the average salary?
---
--- Who earns the most?
---
--- What is the lowest salary?
 
 ---------------------------------------------------------------
 -- Exercise 1
 ---------------------------------------------------------------
 
--- Count the number
--- of employees.
+SELECT COUNT(*)
+FROM employees;
 
 ---------------------------------------------------------------
 -- Exercise 2
 ---------------------------------------------------------------
 
--- Count the number
--- of departments.
+SELECT COUNT(*)
+FROM departments;
 
 ---------------------------------------------------------------
 -- Exercise 3
 ---------------------------------------------------------------
 
--- Calculate the total
--- salary paid to employees.
+SELECT SUM(salary)
+FROM employees;
 
 ---------------------------------------------------------------
 -- Exercise 4
 ---------------------------------------------------------------
 
--- Find the average salary.
+SELECT AVG(salary)
+FROM employees;
 
 ---------------------------------------------------------------
 -- Exercise 5
 ---------------------------------------------------------------
 
--- Find the highest salary.
+SELECT MAX(salary)
+FROM employees;
 
 ---------------------------------------------------------------
 -- Exercise 6
 ---------------------------------------------------------------
 
--- Find the lowest salary.
-
----------------------------------------------------------------
--- Challenge
----------------------------------------------------------------
-
--- Why does COUNT(*)
--- not require a column name?
-
----------------------------------------------------------------
--- Verification
----------------------------------------------------------------
-
--- Compare your answers
--- with the data currently
--- stored in your tables.
-
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
-
--- Which aggregate functions
--- return numbers?
---
--- Which return existing values
--- from your data?
-
----------------------------------------------------------------
--- End of Lesson
+SELECT MIN(salary)
+FROM employees;
