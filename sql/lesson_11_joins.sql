@@ -1,154 +1,41 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 11: Joining Tables
+-- Lesson 11 Solutions
+-- Joining Tables
 -- ============================================================
-
----------------------------------------------------------------
--- Lesson Objectives
----------------------------------------------------------------
-
--- By the end of this lesson
--- you should:
---
--- • Understand why joins exist.
--- • Combine data from multiple tables.
--- • Use INNER JOIN.
--- • Use LEFT JOIN.
--- • Understand CROSS JOIN.
--- • Understand SELF JOIN.
-
----------------------------------------------------------------
--- Why Joins?
----------------------------------------------------------------
-
--- Imagine HR asks:
---
--- "Display every employee together
--- with their department name."
---
--- The employees table
--- contains department IDs.
---
--- The departments table
--- contains department names.
---
--- SQL joins them together.
-
----------------------------------------------------------------
--- INNER JOIN
----------------------------------------------------------------
-
--- Returns only matching records.
---
--- General syntax:
---
--- SELECT ...
--- FROM table1
--- INNER JOIN table2
--- ON ...
-
----------------------------------------------------------------
--- LEFT JOIN
----------------------------------------------------------------
-
--- Returns every row
--- from the left table.
---
--- Matching rows are returned
--- from the right table.
-
----------------------------------------------------------------
--- CROSS JOIN
----------------------------------------------------------------
-
--- Produces every possible combination.
---
--- Use carefully.
---
--- Large tables produce
--- many rows.
-
----------------------------------------------------------------
--- SELF JOIN
----------------------------------------------------------------
-
--- A table can join to itself.
---
--- Example:
---
--- Employees
---
--- Manager
---
--- Employee
-
----------------------------------------------------------------
--- SQLite Notes
----------------------------------------------------------------
-
--- SQLite does not directly support:
---
--- RIGHT JOIN
---
--- FULL OUTER JOIN
---
--- These can be simulated
--- using other techniques.
 
 ---------------------------------------------------------------
 -- Exercise 1
 ---------------------------------------------------------------
 
--- Display each employee
--- together with
--- their department name.
+SELECT
+    e.first_name,
+    e.last_name,
+    d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
 
 ---------------------------------------------------------------
 -- Exercise 2
 ---------------------------------------------------------------
 
--- Display every department,
--- including departments
--- without employees.
---
--- Hint:
---
--- Think about
--- LEFT JOIN.
+SELECT
+    d.department_name,
+    e.first_name,
+    e.last_name
+FROM departments d
+LEFT JOIN employees e
+ON d.department_id = e.department_id;
 
 ---------------------------------------------------------------
 -- Exercise 3
 ---------------------------------------------------------------
 
--- Count employees
--- in every department
--- using a join.
-
----------------------------------------------------------------
--- Challenge
----------------------------------------------------------------
-
--- Explain:
---
--- Why can't one table
--- answer these questions
--- by itself?
-
----------------------------------------------------------------
--- Verification
----------------------------------------------------------------
-
--- Ensure department names
--- appear instead of
--- department IDs.
-
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
-
--- Why are joins
--- one of SQL's
--- most powerful features?
-
----------------------------------------------------------------
--- End of Lesson
+SELECT
+    d.department_name,
+    COUNT(e.employee_id) AS total_employees
+FROM departments d
+LEFT JOIN employees e
+ON d.department_id = e.department_id
+GROUP BY d.department_name;
