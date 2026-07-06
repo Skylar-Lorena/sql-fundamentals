@@ -1,122 +1,44 @@
 -- ============================================================
 -- SQL FUNDAMENTALS
--- Lesson 14: Database Views
+-- Lesson 14 Solutions
+-- Database Views
 -- ============================================================
-
----------------------------------------------------------------
--- Lesson Objectives
----------------------------------------------------------------
-
--- By the end of this lesson
--- you should:
---
--- • Understand what a view is.
--- • Create reusable queries.
--- • Query a view.
--- • Explain when views are useful.
-
----------------------------------------------------------------
--- What is a View?
----------------------------------------------------------------
-
--- A view is a saved SQL query.
---
--- Instead of writing the same
--- query repeatedly,
--- you can save it
--- as a view.
---
--- Later,
--- query the view
--- like a normal table.
-
----------------------------------------------------------------
--- Why Use Views?
----------------------------------------------------------------
-
--- Imagine HR repeatedly asks
--- for a report showing:
---
--- Employee
---
--- Department
---
--- Salary
---
--- Instead of writing
--- the same JOIN every day,
--- create a view.
-
----------------------------------------------------------------
--- General Syntax
----------------------------------------------------------------
-
--- CREATE VIEW
---
--- view_name
---
--- AS
---
--- SELECT ...
 
 ---------------------------------------------------------------
 -- Exercise 1
 ---------------------------------------------------------------
 
--- Create a view
--- displaying employees
--- together with
--- their department names.
+CREATE VIEW employee_departments AS
+
+SELECT
+    e.employee_id,
+    e.first_name,
+    e.last_name,
+    d.department_name,
+    e.salary
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
 
 ---------------------------------------------------------------
 -- Exercise 2
 ---------------------------------------------------------------
 
--- Query the new view.
---
--- Treat it like
--- a normal table.
+SELECT *
+FROM employee_departments;
 
 ---------------------------------------------------------------
 -- Exercise 3
 ---------------------------------------------------------------
 
--- Create another view
--- showing employee skills.
+CREATE VIEW employee_skill_view AS
 
----------------------------------------------------------------
--- Challenge
----------------------------------------------------------------
-
--- Which is easier
--- for end users?
---
--- A long JOIN
---
--- or
---
--- A view?
-
----------------------------------------------------------------
--- Verification
----------------------------------------------------------------
-
--- Display every view
--- in your database.
---
--- Which SQLite command
--- can help you?
-
----------------------------------------------------------------
--- Reflection
----------------------------------------------------------------
-
--- Explain the difference
--- between:
---
--- Table
---
--- View
-
----------------------------------------------------------------
--- End of Lesson
+SELECT
+    e.first_name,
+    e.last_name,
+    s.skill_name
+FROM employees e
+INNER JOIN employee_skills es
+ON e.employee_id = es.employee_id
+INNER JOIN skills s
+ON es.skill_id = s.skill_id;
